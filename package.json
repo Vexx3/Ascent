@@ -3,12 +3,15 @@
 	"private": true,
 	"description": "The guide, releases and issue tracker for Ascent, a Roblox Studio template for Eternal Towers of Hell-style fangames.",
 	"scripts": {
-		"docs:dev": "vitepress dev docs",
-		"docs:build": "vitepress build docs",
-		"docs:preview": "vitepress preview docs"
+		"docs:api": "node scripts/generate-api.mjs",
+		"docs:dev": "npm run docs:api && astro dev",
+		"docs:build": "npm run docs:api && astro build",
+		"docs:preview": "astro preview"
 	},
-	"license": "Zlib",
+	"license": "SEE LICENSE IN LICENSE",
 	"devDependencies": {
-		"vitepress": "^1.6.4"
+		"@astrojs/starlight": "^0.43.2",
+		"astro": "^7.4.14",
+		"luaudocs": "0.6.2"
 	}
 }

@@ -1,5 +1,4 @@
-# Keeps VitePress and the workflow actions current, once a month, in one pull
-# request each, so the site does not quietly fall behind.
+# Updates the docs dependencies and GitHub Actions in monthly groups.
 version: 2
 updates:
   - package-ecosystem: npm

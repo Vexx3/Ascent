@@ -1,10 +1,9 @@
 <!--
-Pull requests here are for the guide (docs/). The kit's source is not in this
-repository, so a code fix goes in a bug report instead, with only the changed
-lines pasted in.
+Open pull requests here for the guide. For a kit bug, open a bug report and
+include only the relevant lines of code.
 -->
 
-What this changes in the guide, and why:
+Describe what changed and why.
 
 - [ ] Names match what Studio's Explorer shows.
-- [ ] A new page is in the sidebar (`docs/.vitepress/config.mjs`).
+- [ ] New pages are listed in `astro.config.mjs`.

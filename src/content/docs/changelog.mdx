@@ -1,0 +1,18 @@
+---
+title: Changelog
+description: Release notes for Ascent.
+editUrl: false
+tableOfContents: false
+---
+
+import { Content as ReleaseNotes, getHeadings as getReleaseHeadings } from '../../../CHANGELOG.md';
+
+<nav class="release-index" aria-label="Jump to release">
+  {getReleaseHeadings().filter(({ depth }) => depth === 2).map(({ slug, text }) => (
+    <a href={'#' + slug}>{text.split(' - ')[0]}</a>
+  ))}
+</nav>
+
+<div class="release-notes">
+  <ReleaseNotes />
+</div>

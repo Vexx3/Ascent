@@ -1,0 +1,228 @@
+:root {
+  --sl-color-accent-low: #472a1c;
+  --sl-color-accent: #ff813e;
+  --sl-color-accent-high: #ffb381;
+  --sl-color-black: #10151d;
+  --sl-color-gray-6: #19202b;
+  --sl-color-gray-5: #2d3846;
+  --sl-color-gray-3: #a3afbf;
+  --sl-color-gray-2: #cbd4de;
+  --sl-color-bg-nav: var(--sl-color-black);
+  --sl-color-bg-sidebar: var(--sl-color-black);
+  --sl-content-width: 49rem;
+  --sl-sidebar-width: 17.5rem;
+  --sl-line-height: 1.65;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #fff0e5;
+  --sl-color-accent: #ad400c;
+  --sl-color-accent-high: #80300c;
+  --sl-color-white: #142337;
+  --sl-color-gray-2: #35465c;
+  --sl-color-gray-3: #54657b;
+  --sl-color-gray-5: #d9e0e8;
+  --sl-color-gray-6: #f2f5f8;
+  --sl-color-black: #fff;
+}
+
+.site-title {
+  gap: .5rem;
+  color: var(--sl-color-white);
+  letter-spacing: -.03em;
+}
+
+.site-title::before {
+  content: '';
+  width: 1.9rem;
+  height: 1.9rem;
+  background: url('/logo.svg') center / contain no-repeat;
+}
+
+h1, h2, h3 {
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.hero {
+  grid-template-columns: 1fr;
+  padding-block: clamp(1.5rem, 4vw, 3.75rem);
+}
+
+.studio-example img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.studio-example {
+  margin: 1.5rem 0;
+}
+
+.studio-example img {
+  border-radius: .45rem;
+}
+
+.studio-example figcaption {
+  font-size: .91rem;
+  color: var(--sl-color-gray-3);
+  line-height: 1.55;
+}
+
+.hero .stack {
+  text-align: center;
+}
+
+.hero .copy {
+  align-items: center;
+}
+
+.hero h1 span {
+  color: var(--sl-color-accent);
+}
+
+.hero h1 {
+  font-size: clamp(2.75rem, 6vw, 4.75rem);
+  letter-spacing: -.055em;
+  line-height: 1.05;
+}
+
+.hero .tagline {
+  max-width: 54ch;
+  text-wrap: balance;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.55;
+}
+
+.hero .actions {
+  justify-content: center;
+  gap: .75rem 1.4rem;
+}
+
+.hero .sl-link-button {
+  border-radius: .45rem;
+  font-weight: 600;
+}
+
+.guide-directory {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  padding-block: 2.2rem;
+  border-block: 1px solid var(--sl-color-gray-5);
+}
+
+.guide-directory h2 {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  font-size: clamp(1.12rem, 1.8vw, 1.28rem);
+  line-height: 1.3;
+  color: var(--sl-color-white);
+  margin-bottom: .75rem;
+}
+
+.guide-directory svg {
+  color: var(--sl-color-accent);
+  flex-shrink: 0;
+}
+
+.guide-directory a, .guide-footer a {
+  display: block;
+  width: fit-content;
+  padding-block: .3rem;
+  color: var(--sl-color-gray-2);
+  text-decoration: none;
+}
+
+.guide-directory a:hover, .guide-footer a:hover {
+  color: var(--sl-color-text-accent);
+  text-decoration: underline;
+}
+
+.guide-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 2rem;
+  padding-top: 1.25rem;
+  font-size: .93rem;
+}
+
+.sidebar-content a[aria-current='page'] {
+  color: var(--sl-color-text-accent);
+  background: var(--sl-color-accent-low);
+  font-weight: 600;
+}
+
+.sl-markdown-content :is(p, li, td) {
+  overflow-wrap: anywhere;
+}
+
+.sl-markdown-content :not(pre) > code {
+  border-radius: .25rem;
+  font-size: .9em;
+}
+
+.sl-markdown-content table {
+  width: 100%;
+  font-size: .94rem;
+  line-height: 1.5;
+}
+
+.sl-markdown-content :is(th, td) {
+  padding: .7rem .8rem;
+  border-color: var(--sl-color-gray-5);
+  vertical-align: top;
+}
+
+.sl-markdown-content th {
+  background: var(--sl-color-gray-6);
+}
+
+.sl-markdown-content img {
+  height: auto;
+}
+
+.release-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+}
+
+.release-index a {
+  margin: 0;
+}
+
+.release-notes > h1 {
+  display: none;
+}
+
+@media (min-width: 50rem) {
+  .sl-markdown-content table {
+    display: table;
+  }
+}
+
+@media (max-width: 49.99rem) {
+  .sl-markdown-content :is(th, td) {
+    padding: .55rem .45rem;
+  }
+
+  .sl-markdown-content td code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .hero .actions {
+    gap: .5rem 1rem;
+  }
+
+  .guide-directory {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .guide-directory a {
+    padding-block: .45rem;
+  }
+}

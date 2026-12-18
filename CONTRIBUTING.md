@@ -1,69 +1,32 @@
 # Contributing
 
-Thank you for helping make Ascent better. There are three ways in.
+## Edit the guide
 
-## Fixing the guide
+Use the edit link on a guide page to fix a typo or update a short section. For larger changes, clone the repository and use Node.js 24.
 
-The guide is everything under `docs/`, and pull requests to it are welcome from
-anyone.
+```sh
+npm ci
+npm run docs:dev
+```
 
-- **A typo or one wrong sentence:** click **Suggest a change to this page** at
-  the bottom of the page. GitHub opens the file in your browser and makes the
-  pull request for you.
-- **Anything bigger:** clone the repository and preview as you write.
+Guide pages live in `src/content/docs`. Add new pages to the sidebar in `astro.config.mjs`. Use headings that name the task, give the exact Explorer path or Config key, and include the steps needed to finish it.
 
-  ```sh
-  npm install
-  npm run docs:dev
-  ```
+Run `npm run docs:build` and check the affected pages and links before opening a pull request. Pull requests also build the site in GitHub Actions. Add `[skip notify]` to the pull request title for a change that doesn't need a Discord announcement.
 
-  Every pull request builds the guide automatically, and one that breaks the
-  build — usually a link to a page or heading that does not exist — cannot be
-  merged until it passes.
+## Generate the API reference
 
-Once merged, a change is announced in the Discord with a link to each page it
-touched. Put `[skip notify]` in the pull request's title to leave out one too
-small to announce, such as a typo fix.
+`npm run docs:dev` and `npm run docs:build` both run `npm run docs:api` before Astro starts. Run the API command again after editing Luau while the dev server is open.
 
-Write the way the guide is written:
+The generator uses the checkout named by `ASCENT_SOURCE`, then a sibling `Multi-Tower-Kit` or `Ascent-Kit` checkout. When none is present it downloads the [public source](https://github.com/Vexx3/Ascent-Kit) to a temporary directory. This needs Git. LuauDocs downloads Lute on its first run. Set `LUAUDOCS_LUTE` to use an installed binary.
 
-- Say what a setting does, and what goes wrong without it.
-- Name things exactly as Studio's Explorer shows them: `ServerStorage > Cosmetics > Trails`.
-- Keep to one idea per paragraph, and prefer a table to a long list of settings.
-- Add a page to the sidebar in `docs/.vitepress/config.mjs`, or nobody will find it.
+Edit the declarations and `---` comments in the kit to change signatures and field descriptions. To expose another module, add its path and guide to `scripts/generate-api.mjs`. The script reads [LuauDocs’ JSON model](https://luaudocs.pages.dev/guide/reference/doc-model) and writes Starlight pages under `src/content/docs/reference/`. Git ignores that directory. Keep examples and setup steps in `src/content/docs/guide/`.
 
-## Reporting a bug
+## Report a bug
 
-Use the [bug report form](https://github.com/Vexx3/Ascent/issues/new?template=bug_report.yml).
-The fields it asks for are the ones that make a bug fixable: the kit version,
-the steps, and what the Output window printed.
+Use the [bug report form](https://github.com/Vexx3/Ascent/issues/new?template=bug_report.yml). Include your Ascent version, the steps to reproduce the problem, and the Output message or the plugin's **Print a report for support** output.
 
-If you have fixed it yourself, paste **only the lines you changed** into the
-form's last box, and name the script by its Explorer path, such as
-`ServerScriptService > Server > Towers > Winpads`. That is everything needed to
-apply it.
+If you have a fix, include the changed lines and the script's Explorer path. Share complete kit scripts or place files privately in the [Ascent Discord](https://discord.gg/z7Q4drgpCt). Remove webhook URLs, API keys, and other credentials from anything you post.
 
-### What not to post
+## Request a feature
 
-Ascent is a paid kit, and issues here are public. So:
-
-- **Never attach a place file** (`.rbxl` or `.rbxlx`) that contains the kit, and
-  never paste a whole kit script. A small place that shows the problem is still
-  the most useful thing a report can have — share it privately in the
-  [Discord](https://discord.gg/TbqyC2hJRH) and say so in the issue.
-- **Never post secrets:** Discord webhook URLs, your place's API keys, or
-  anything from Creator Dashboard › Secrets. Check an Output log before pasting
-  it.
-
-## Suggesting a feature
-
-Use the [feature request form](https://github.com/Vexx3/Ascent/issues/new?template=feature_request.yml),
-and lead with what your game needs rather than the feature you picture — two
-requests for the same need are often one feature. Ideas still being worked out
-belong in [Discussions](https://github.com/Vexx3/Ascent/discussions).
-
-## Code changes
-
-The kit's source is not public, so a change to it cannot be a pull request here.
-A fix goes in a bug report, as above; a larger change starts as a feature request
-or a Discussion, so it can be talked through before anybody writes it.
+Use the [feature request form](https://github.com/Vexx3/Ascent/issues/new?template=feature_request.yml) to explain what you want to do in your game. Use [Discussions](https://github.com/Vexx3/Ascent/discussions) for ideas that need more discussion.

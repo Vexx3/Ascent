@@ -1,0 +1,41 @@
+---
+import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
+
+const { id } = Astro.locals.starlightRoute;
+const links = [
+  ['Guides', 'guide/getting-started'],
+  ['API reference', 'guide/api'],
+  ['Changelog', 'changelog'],
+];
+const section = id.startsWith('reference/') || id === 'guide/api'
+  ? 'guide/api'
+  : id.startsWith('guide/') ? 'guide/getting-started' : id;
+---
+
+<nav aria-label="Documentation">
+  {links.map(([label, path]) => (
+    <a href={`/Ascent/${path}/`} aria-current={section === path ? 'location' : undefined}>{label}</a>
+  ))}
+</nav>
+<SocialIcons />
+
+<style>
+  nav {
+    display: flex;
+    gap: 1.4rem;
+    margin-inline-end: 1rem;
+    white-space: nowrap;
+    font-size: .93rem;
+    font-weight: 550;
+  }
+  a {
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+  }
+  a:hover, a[aria-current] {
+    color: var(--sl-color-text-accent);
+  }
+  @media (max-width: 68rem) {
+    nav { display: none; }
+  }
+</style>
